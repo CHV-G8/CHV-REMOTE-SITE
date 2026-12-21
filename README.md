@@ -13,7 +13,7 @@ A release pública com a tag `CHV-REMOTE` contém o arquivo original `CHV-Remote
 - SHA-256: `8b639de837fc856e1b1e9d10886213303e3281758ace812057a31f432106d15d`.
 - R9.5 é uma versão de teste, não validada integralmente em Windows real.
 
-O botão usa diretamente o link do instalador verificado, mesmo sem JavaScript. A consulta à API pública confirma nome, tamanho e digest quando disponível. Não existe um binário fictício no repositório.
+Os dois botões de download usam diretamente o endereço permanente do instalador, sem JavaScript ou consulta à API. A verificação de integridade permanece documentada neste README.
 
 ## Web
 https://chv-g8.github.io/CHV-REMOTE-DISCOVERY/?v=21
