@@ -16,6 +16,6 @@ A release pública com a tag `CHV-REMOTE` contém o arquivo original `CHV-Remote
 Os dois botões de download usam diretamente o endereço permanente do instalador, sem JavaScript ou consulta à API. A verificação de integridade permanece documentada neste README.
 
 ## Web
-https://chv-g8.github.io/CHV-REMOTE-DISCOVERY/?v=30
+https://chv-g8.github.io/CHV-REMOTE-DISCOVERY/?v=31
 
 O site não solicita credenciais, não utiliza rastreadores e não executa o instalador. A interface ilustrativa não representa uma sessão real.
