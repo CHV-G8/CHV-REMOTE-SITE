@@ -1,0 +1,22 @@
+name: Publicar instalador R9.6.2
+on:
+  push:
+    branches: [publicar-r9.6.2]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Conferir instalador
+        run: |
+          cat dist/R9.6.2/part-0? > CHV-Remote-Blue-R9.6.2-Setup-x64.exe
+          echo '4bfaf0856570c4df92b91fba68ecf0c3e3cc481b5ff35c7f8aaf0b2ad1044042  CHV-Remote-Blue-R9.6.2-Setup-x64.exe' | sha256sum -c -
+      - name: Publicar download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create R9.6.2 CHV-Remote-Blue-R9.6.2-Setup-x64.exe --target "$GITHUB_SHA" --title 'CHV Remote Blue R9.6.2' --notes 'Windows x64. Atualização de copiar e colar entre a sessão remota e o navegador. Validação em Windows real pendente. SHA-256 4bfaf0856570c4df92b91fba68ecf0c3e3cc481b5ff35c7f8aaf0b2ad1044042'
