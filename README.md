@@ -6,16 +6,16 @@ Site responsivo em HTML, CSS e JavaScript, sem dependências externas de interfa
 1. Em Settings > Pages, selecione Deploy from a branch, main e / (root), e salve.
 2. Endereço esperado: https://chv-g8.github.io/CHV-REMOTE-SITE/
 
-## Instalador oficial R9.5
-A release pública com a tag `CHV-REMOTE` contém o arquivo original `CHV-Remote-Blue-Setup-R9.5-x64.exe`, verificado em 20/12/2026.
-- Download direto: https://github.com/CHV-G8/CHV-REMOTE-SITE/releases/download/CHV-REMOTE/CHV-Remote-Blue-Setup-R9.5-x64.exe
-- Tamanho: 59655176 bytes.
-- SHA-256: `8b639de837fc856e1b1e9d10886213303e3281758ace812057a31f432106d15d`.
-- R9.5 é uma versão de teste, não validada integralmente em Windows real.
+## Instalador R9.6.2
 
-Os dois botões de download usam diretamente o endereço permanente do instalador, sem JavaScript ou consulta à API. A verificação de integridade permanece documentada neste README.
+- [Download direto](https://github.com/CHV-G8/CHV-REMOTE-SITE/releases/download/R9.6.2/CHV-Remote-Blue-R9.6.2-Setup-x64.exe)
+- Tamanho de 59.670.283 bytes
+- SHA-256 `4bfaf0856570c4df92b91fba68ecf0c3e3cc481b5ff35c7f8aaf0b2ad1044042`
+- Validação completa em Windows real pendente.
+
+Os dois botões apontam para a release R9.6.2. A versão R9.5 permanece na tag CHV-REMOTE.
 
 ## Web
-https://chv-g8.github.io/CHV-REMOTE-DISCOVERY/?v=32
+https://chv-g8.github.io/CHV-REMOTE-DISCOVERY/?v=48
 
 O site não solicita credenciais, não utiliza rastreadores e não executa o instalador. A interface ilustrativa não representa uma sessão real.
