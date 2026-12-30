@@ -15,6 +15,6 @@ Site responsivo em HTML, CSS e JavaScript, sem dependências externas de interfa
 Os dois botões do site apontam para a R9.6.16 de teste. As releases anteriores permanecem disponíveis no GitHub.
 
 ## Web
-https://chv-g8.github.io/CHV-REMOTE-DISCOVERY/?v=48.3
+https://chv-g8.github.io/CHV-REMOTE-DISCOVERY/?v=48.4
 
 O site não solicita credenciais, não utiliza rastreadores e não executa o instalador. A interface ilustrativa não representa uma sessão real.
