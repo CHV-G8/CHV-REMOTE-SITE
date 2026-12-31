@@ -1,6 +1,12 @@
 name: Publicar CHV Remote R9.6.23
 
 on:
+  push:
+    branches:
+      - publish/chv-remote-r9623
+    paths:
+      - '.release-assets/R9.6.23-TESTE/**'
+      - '.github/workflows/publish-r9623.yml'
   workflow_dispatch:
 
 permissions:
