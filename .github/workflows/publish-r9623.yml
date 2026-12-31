@@ -1,0 +1,40 @@
+name: Publicar CHV Remote R9.6.23
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-chv-remote-r9623
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Preparar instalador e conferir integridade
+        env:
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git clone --depth=1 --single-branch --branch "$BRANCH" "https://github.com/$REPOSITORY.git" payload
+          test "$(git -C payload rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          cat payload/.release-assets/R9.6.23-TESTE/part-* > "$RUNNER_TEMP/CHV-Remote-R9.6.23-Setup-TESTE-x64.exe"
+          printf '%s  %s\n' 'f84cc9623ed40be9feda34905494458bb8f012854ca46360dbd17de84b75cd6e' "$RUNNER_TEMP/CHV-Remote-R9.6.23-Setup-TESTE-x64.exe" | sha256sum --check
+
+      - name: Publicar download R9.6.23 TESTE
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view R9.6.23-TESTE --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo 'A release já existe; confira o arquivo antes de tentar novamente.'
+            exit 1
+          fi
+          gh release create R9.6.23-TESTE "$RUNNER_TEMP/CHV-Remote-R9.6.23-Setup-TESTE-x64.exe" --repo "$GH_REPO" --target bb24df9b819c00b1099479bb971c382822b7cf96 --title "CHV Remote R9.6.23 - TESTE" --notes-file payload/.release-assets/R9.6.23-TESTE/NOTAS.md --prerelease
